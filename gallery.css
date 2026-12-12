@@ -108,7 +108,7 @@ h1 em{font:inherit;font-weight:490;color:#c53409;font-size:.85em;letter-spacing:
 aside h2,aside em{font:600 clamp(38px,4.8vw,78px)/1.08 Archivo,sans-serif;letter-spacing:-.04em}
 aside em{color:#c53409}
 h1{position:relative;width:97%;aspect-ratio:2048/763}
-.intro{overflow:clip;overflow-clip-margin:3vw}
+.intro{overflow:clip;overflow-clip-margin:4vw}
 .intro h1{user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
 .intro h1 span{position:absolute;inset:0}
 h1 canvas,h1 img{position:absolute;pointer-events:none;opacity:0}

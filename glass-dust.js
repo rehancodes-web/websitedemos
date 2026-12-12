@@ -16,6 +16,7 @@
   const step = 1 / 120;
   let cuts, pending = 0, lastTime = 0, elapsed = 0;
   let pointer = null, held = false, inside = false, segments = [];
+  let leftEdge, rightEdge, topEdge, bottomEdge;
 
   function prepare() {
     if (!glass.naturalWidth) return;
@@ -53,6 +54,17 @@
 
   function resize() {
     if (!cuts) return;
+    // Fade only loose grains. The first clipping boundary can be the viewport,
+    // the hero's overflow clip or the overscan canvas, depending on layout.
+    const rect=title.getBoundingClientRect();
+    const hero=title.closest('.intro');
+    const clip=hero.getBoundingClientRect();
+    const margin=parseFloat(getComputedStyle(hero).overflowClipMargin)||0;
+    const sx=width/rect.width, sy=height/rect.height;
+    leftEdge=Math.max(-width/4,(Math.max(0,clip.left-margin)-rect.left)*sx);
+    rightEdge=Math.min(width*1.25,(Math.min(document.documentElement.clientWidth,clip.right+margin)-rect.left)*sx);
+    topEdge=Math.max(-height/2,(clip.top-margin-rect.top)*sy);
+    bottomEdge=Math.min(height*1.5,(clip.bottom+margin-rect.top)*sy);
     const scale = Math.min(2.4,canvas.clientWidth * Math.max(2,devicePixelRatio) / (width*1.5));
     canvas.width = Math.round(width*1.5*scale);
     canvas.height = Math.round(height*2*scale);
@@ -163,7 +175,10 @@
       if (!bin.list.length) continue;
       ctx.fillStyle=bin.ink;
       for (const p of bin.list) {
-        const s=p.size*cuts.data[p.k]/255;
+        const gap=Math.min(p.x-leftEdge,rightEdge-p.x,p.y-topEdge,bottomEdge-p.y);
+        if (gap<=2) continue;
+        const t=Math.min(1,(gap-2)/(58+16*p.slip));
+        const s=p.size*cuts.data[p.k]/255*t*t*(3-2*t);
         ctx.fillRect(p.x-s*.5,p.y-s*.5,s,s);
       }
       bin.list.length=0;
@@ -233,6 +248,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
   new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)reset()}).observe(title);
   new ResizeObserver(resize).observe(title);
+  window.addEventListener('resize',resize);
   reduce.addEventListener('change',()=>{reset();prepare()});
   if (glass.complete) prepare();
   else glass.addEventListener('load',prepare,{once:true});
