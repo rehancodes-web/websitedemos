@@ -1,0 +1,69 @@
+const projects = [...document.querySelectorAll('.project')];
+const dialog = document.querySelector('dialog');
+let frame = dialog.querySelector('iframe');
+const closeBtn = document.querySelector('#close');
+const details = document.querySelector('#details');
+const about = document.querySelector('#about');
+let current, openedHere = false;
+function showDetails(open) {
+  details.setAttribute('aria-expanded', String(open));
+  about.hidden = !open;
+}
+function syncDialog() {
+  const project = projects.find(a => a.hash === location.hash);
+  if (!project) {
+    if (dialog.open) {
+      dialog.close();
+      frame.remove();
+      current?.focus({preventScroll:true});
+    }
+    openedHere = false;
+    return;
+  }
+  current = project;
+  const title = project.querySelector('h3').textContent;
+  const url = 'demos/' + project.dataset.id + '.html';
+  document.querySelector('#demo-title').textContent = title;
+  document.querySelector('#launch').href = url;
+  // A fresh browsing context keeps Next from adding iframe history entries.
+  frame.remove();
+  frame = document.createElement('iframe');
+  frame.title = title + ' demo';
+  frame.src = url;
+  dialog.querySelector('.shell').append(frame);
+  about.querySelector('p').textContent = project.dataset.note;
+  about.querySelector('strong').textContent = project.dataset.features;
+  document.querySelector('#ask').href = 'mailto:rehannadaf@executiveboard.in?subject=' + encodeURIComponent('A project like ' + title) + '&body=' + encodeURIComponent('I’m interested in something like this demo.\n' + location.href + '\n\n');
+  showDetails(innerWidth > 760);
+  if (!dialog.open) dialog.showModal();
+  closeBtn.focus();
+}
+function closeDemo() {
+  if (openedHere) history.back();
+  else {
+    history.replaceState(null, '', location.pathname + location.search);
+    syncDialog();
+    current?.scrollIntoView({block:'center'});
+  }
+}
+projects.forEach(a => a.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  openedHere = true;
+  history.pushState(null, '', a.hash);
+  syncDialog();
+}));
+closeBtn.onclick = closeDemo;
+dialog.addEventListener('cancel', e => {e.preventDefault(); closeDemo()});
+dialog.addEventListener('click', e => {if(e.target === dialog) closeDemo()});
+details.onclick = () => showDetails(about.hidden);
+document.querySelector('#next').onclick = () => {
+  const next = projects[(projects.indexOf(current) + 1) % projects.length];
+  history.replaceState(null, '', next.hash);
+  syncDialog();
+};
+addEventListener('hashchange', syncDialog);
+addEventListener('message', e => {
+  if (e.source === frame.contentWindow && e.origin === location.origin && e.data === 'close-demo' && dialog.open) closeDemo();
+});
+syncDialog();
