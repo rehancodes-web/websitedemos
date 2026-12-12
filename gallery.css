@@ -107,3 +107,11 @@ h1 em{font:inherit;font-weight:490;color:#c53409;font-size:.85em;letter-spacing:
 @media(max-width:370px){.identity{font-size:14px}.contact{padding:9px 7px;font-size:12px}}
 aside h2,aside em{font:600 clamp(38px,4.8vw,78px)/1.08 Archivo,sans-serif;letter-spacing:-.04em}
 aside em{color:#c53409}
+h1{position:relative;width:97%;aspect-ratio:2048/763}
+h1 canvas{position:absolute;inset:0;filter:drop-shadow(1px 3px 2px #45150825);opacity:0}
+h1:is(.lit,.still) span{position:absolute;opacity:0;pointer-events:none;inset:0}
+h1.still{background:center/100% 100% no-repeat url(assets/glass.webp);filter:drop-shadow(1px 3px 2px #45150825)}
+h1.lit canvas{opacity:1}
+@media(max-width:760px){h1{width:69%}.art{width:32%;top:3%;height:65%}}
+@media(max-width:600px){h1{width:100%}.art{width:32%;top:1%;height:31%;pointer-events:none}}
+@media(max-width:370px){.art{height:26%}}

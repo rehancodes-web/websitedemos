@@ -1,6 +1,6 @@
 // Cross-sections of a trefoil, transported along its tangent.
 (() => {
-  const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+  const canvas=document.querySelector('.art canvas'),ctx=canvas.getContext('2d');
   if(!ctx) return;
   const tau=Math.PI*2, cos=Math.cos,sin=Math.sin;
   const unit=v=>{const n=Math.hypot(...v);return v.map(x=>x/n)};

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shipment tracking agent | Executive Board</title><meta name="description" content="Track a sample shipment, check what caused a delay and draft a customer update.">
+<link rel="icon" href="../assets/eb.svg"><link rel="stylesheet" href="exhibit.css">
+<link rel="stylesheet" href="support.css">
+
+<script defer src="exhibit.js"></script><script defer src="support.js"></script></head>
+<body class="tracking">
+
+<main><div class="between"><b>EB Dispatch</b><span>Sample shipments</span></div><div class="split"><div><h1>Where’s my<br>package?</h1><p>Follow an Executive Board workshop kit from dispatch to delivery.</p><form><label for="ref">Tracking number</label><div class="row"><input autocomplete="off" id="ref" value="EB-1042" maxlength="30" required><button class="primary">Track</button></div></form><p id="error" role="alert"></p><small>Try a sample order</small><div class="buttons"><button>EB-1042</button><button>EB-1138</button><button>EB-1260</button></div></div><section aria-live="polite"><h2></h2><p></p><ol></ol><div id="advice"></div><button id="draft">Draft customer update</button><div id="message" hidden><label for="reply">Review before sending</label><textarea id="reply" rows="5"></textarea><button>Download draft</button></div></section></div></main>
+<footer><a href="../#agents" target="_top">← AI Agent Development</a><span>Executive Board · Sample experience</span></footer>
+</body></html>

@@ -11,10 +11,20 @@ function filter(button) {
   more.hidden=selection===types;
   document.querySelector('#count').textContent=selection.length+' of '+types.length+' demos';
 }
-filters.forEach(b=>b.onclick=()=>filter(b));
+filters.forEach(b=>b.onclick=()=>{
+  filter(b);
+  history.replaceState(null,'',b.id==='effects-filter'?'#effects':'#types');
+});
 filter(filters[0]);
+function openEffects(){
+  if(location.hash!=='#effects')return;
+  filter(document.querySelector('#effects-filter'));
+  document.querySelector('#types').scrollIntoView({behavior:'instant'});
+}
+openEffects();
+addEventListener('hashchange',openEffects);
 more.onclick=()=>{
-  filter(filters.at(-1));
+  filters.at(-1).click();
   filters.at(-1).focus({preventScroll:true});
   document.querySelector('#types').scrollIntoView();
 };
@@ -40,7 +50,8 @@ function syncDialog() {
     return;
   }
   current = project;
-  if (project.hidden) filter(filters.at(-1));
+  if (!openedHere && !dialog.open && project.dataset.group==='Effects') filter(document.querySelector('#effects-filter'));
+  else if (project.hidden) filter(filters.at(-1));
   const title = project.querySelector('h3').textContent;
   const url = 'demos/' + project.dataset.id + '.html';
   document.querySelector('#demo-title').textContent = title;

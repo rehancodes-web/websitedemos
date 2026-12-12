@@ -2,14 +2,15 @@
 
 [Open the interactive gallery](https://rehancodes-web.github.io/websitedemos/)
 
-39 interactive examples for Executive Board. Open a preview and choose **Details** to see what a similar project could include. Copy the gallery URL to share the demo you’re viewing.
+47 interactive examples for Executive Board. Open a preview and choose **Details** to see what a similar project could include. Copy the gallery URL to share the demo you’re viewing.
 
 ## [Types of websites](https://rehancodes-web.github.io/websitedemos/#types)
 
-Choose a category to compare five approaches. **Featured** shows one from each category. **All 30** opens the complete collection. Use **Next** to browse your selection and Escape to return to the gallery.
+Choose a category to compare approaches. **Featured** shows a selection from across the gallery. **All 36** opens the complete collection. Use **Next** to browse your selection and Escape to return to the gallery.
 
 | Category | Interactive examples |
 | --- | --- |
+| [Effects](https://rehancodes-web.github.io/websitedemos/#effects) | [Action spiral](https://rehancodes-web.github.io/websitedemos/#demo/spiral), [Dynamic hand](https://rehancodes-web.github.io/websitedemos/#demo/hand), [Infinite gallery](https://rehancodes-web.github.io/websitedemos/#demo/infinite), [Zero gravity](https://rehancodes-web.github.io/websitedemos/#demo/gravity), [3D environment](https://rehancodes-web.github.io/websitedemos/#demo/room), [Dust hologram](https://rehancodes-web.github.io/websitedemos/#demo/dust) |
 | Scroll | [Scroll storytelling](https://rehancodes-web.github.io/websitedemos/#demo/story), [Horizontal showcase](https://rehancodes-web.github.io/websitedemos/#demo/horizontal), [Parallax landing page](https://rehancodes-web.github.io/websitedemos/#demo/layers), [Stacking cards](https://rehancodes-web.github.io/websitedemos/#demo/stack), [Kinetic typography](https://rehancodes-web.github.io/websitedemos/#demo/type) |
 | Interactive | [3D product explorer](https://rehancodes-web.github.io/websitedemos/#demo/orbit), [Before & after](https://rehancodes-web.github.io/websitedemos/#demo/compare), [Creative portfolio](https://rehancodes-web.github.io/websitedemos/#demo/portfolio), [Interactive map](https://rehancodes-web.github.io/websitedemos/#demo/network), [Audio experience](https://rehancodes-web.github.io/websitedemos/#demo/sound) |
 | Business | [Service agency](https://rehancodes-web.github.io/websitedemos/#demo/agency), [Corporate website](https://rehancodes-web.github.io/websitedemos/#demo/company), [SaaS pricing](https://rehancodes-web.github.io/websitedemos/#demo/plans), [Appointment booking](https://rehancodes-web.github.io/websitedemos/#demo/booking), [Lead generation](https://rehancodes-web.github.io/websitedemos/#demo/quote) |
@@ -25,6 +26,10 @@ Choose a category to compare five approaches. **Featured** shows one from each c
 | [Careers portal](https://rehancodes-web.github.io/websitedemos/#demo/careers) | [Expense routing](https://rehancodes-web.github.io/websitedemos/#demo/expenses) | [Cash runway](https://rehancodes-web.github.io/websitedemos/#demo/cfo) |
 | [Finance dashboard](https://rehancodes-web.github.io/websitedemos/#demo/ledger) | [rwrapper skill routing](https://rehancodes-web.github.io/websitedemos/#demo/router) | [Campaign studio](https://rehancodes-web.github.io/websitedemos/#demo/cmo) |
 
+### Customer service
+
+Use EB-1042, EB-1138 or EB-1260 in the [package tracker](https://rehancodes-web.github.io/websitedemos/#demo/tracking) and [AI customer care demo](https://rehancodes-web.github.io/websitedemos/#demo/care). Try EB-1138 for a delayed delivery. The tracker drafts an update for review. The assistant uses local rules and the same sample shipments to answer follow-up questions. A handoff downloads a summary and conversation without contacting a carrier or creating a ticket.
+
 ## Demo scope
 
 These are interactive concepts based on [Executive Board](https://executiveboard.in), [HigherUp.AI](https://rehancodes-web.github.io/HigherUp.AI/) and [rwrapper](https://github.com/rehancodes-web/rwrapper). Roles, amounts, policies and scenarios are illustrative. Agent examples use local calculations, sample text and rules. They make no model calls. No message is sent and no accounting entry is posted. Project enquiries open your email app.
@@ -35,7 +40,8 @@ The team page uses EB’s public leadership information. Prices, partner listing
 
 Serve the repository root with any static server. For example, run `python -m http.server 8080` and open `http://localhost:8080/`. GitHub Pages serves the root of `main`.
 
-- The gallery lives in `index.html`, `gallery.css`, `gallery.js` and `sculpture.js`.
+- The gallery lives in `index.html`, `gallery.css`, `gallery.js`, `glass.js` and `sculpture.js`. The wordmark uses a distance texture generated from Archivo with a WebGL shader for lighting and rounded edges. A static render is available for reduced motion or disabled WebGL.
+- The boardroom source lives in `source/boardroom.js`. To rebuild it locally, install three@0.187.0 and esbuild@0.28.2 and run `npx esbuild source/boardroom.js --bundle --minify --outfile=demos/boardroom.js` from the root. The compiled script is included for Pages. Three.js is distributed under the MIT license in `assets/three-LICENSE.txt`.
 - Each demo has a separate HTML page in `demos/`. The original nine use `demos.css` and `demos.js`. The website types use `exhibit.css`, `exhibit.js` and a stylesheet and script for their category.
 - Preview images are 1200 × 800 browser captures of the demos. Replace the matching JPEG when you change a layout.
 - All pages were reviewed using rwrapper’s web playbook and Codex skill routing. Deployment requires no build step, analytics, credentials or external scripts.
