@@ -1,0 +1,37 @@
+.forum{--paper:#f6f3ed;--ink:#26251e;--accent:#24596a}
+.forum main{max-width:1200px;margin:auto}
+.forum article{display:grid;grid-template-columns:auto 1fr;gap:3vw;align-items:start}
+.forum details{border:none;padding:9px 0}.forum summary{font-size:clamp(19px,2.2vw,32px)}.forum input{margin-bottom:12px}
+.tasks{--paper:#eff1ee;--accent:#0d6856}
+.tasks progress,.quiz progress{width:100%;height:9px;accent-color:var(--accent);margin-bottom:32px}
+.tasks section{margin:0;padding-top:16px;border-top:3px solid #899188}
+.tasks section:nth-child(2){border-color:#bd7000}.tasks section:last-child{border-color:#15856e}
+.tasks article{background:white;border:1px solid #d7dbd3;padding:18px;margin-top:14px;cursor:grab;border-radius:6px}
+.tasks .between{margin-top:20px;gap:4px}
+.tasks button{font-size:14px;padding:4px 10px;min-height:38px}
+.report{--paper:#092f73;--ink:#f4fbff;--accent:#bef4ff}
+.report h2{font-size:clamp(25px,3vw,50px);margin-top:5vh}
+.columns{height:38svh;min-height:190px;display:flex;gap:2vw;margin-top:48px;background:linear-gradient(#d6eaff3d 1px,transparent 1px) 0 0/100% 25%}
+.columns button,.columns button[aria-pressed]{display:flex;flex-direction:column;flex:1;justify-content:end;background:none;padding:0;border:0;color:white}
+.columns span{width:100%;background:#709ffc;color:#001a4a;padding:6px 0;animation:grow .6s var(--ease);transform-origin:bottom}
+.columns button[aria-pressed=true] span{background:#c2f6ff}
+@keyframes grow{from{transform:scaleY(.1)}}
+.vault{--paper:#e6e6ed;--ink:#1b2741}
+.vault .split{align-items:start;margin-top:40px}
+.vault nav button{display:block;text-align:left;width:100%;border:none;border-bottom:1px solid #1b274130;padding:18px}
+.vault article{background:white;padding:4vw;box-shadow:4px 5px #c9cbd3,8px 10px white}
+.vault article p{white-space:pre-line;line-height:2;padding-bottom:28px;min-height:140px}
+.quiz{--paper:#f3d4e4;--ink:#491237}
+.wheel{display:grid;place-items:center;font-size:55px;font-weight:bold;background:repeating-conic-gradient(currentColor 0 2deg,transparent 2deg 6deg);width:200px;aspect-ratio:1;border-radius:50%;isolation:isolate;position:relative}
+.wheel:before{content:'';position:absolute;background:var(--paper);inset:20%;z-index:-1;border-radius:50%}
+#answers{margin-top:22px;display:grid;gap:10px}
+#answers button{justify-content:start;background:white;border:none}
+@media(max-width:760px){.wheel{display:none}.vault article{padding:24px}}
+/* Editorial adjustments */
+.tasks h1,.report h1,.vault h1,.forum h1{font-size:clamp(32px,4vw,62px)}
+.tasks output{font-size:16px}
+.report .columns button{border-radius:0}
+.quiz h1{font-size:clamp(46px,6vw,96px);letter-spacing:-.065em}
+.quiz .wheel{font-size:42px}.quiz main{display:grid;align-items:center}
+.forum .item{gap:2vw}
+@media(max-width:760px){.forum .item{gap:16px}}

@@ -1,0 +1,33 @@
+.agency{--paper:#232320;--ink:#fff;--accent:#ffb084}
+.agency h1{font-size:10vw;margin-bottom:4vw}.agency i{color:var(--accent)}
+.agency figure{height:52vh;overflow:hidden}.services{margin-top:20px}
+.services button{border:0;border-bottom:1px solid var(--line);display:flex;width:100%;justify-content:space-between;border-radius:0;font-size:22px}.services button:after{content:'↗'}
+.company{--paper:#f2f0e8;--ink:#122944;--accent:#164e90}
+.company figure{height:36svh}.company h1{margin-top:14px}.company i{color:#d25221}
+.company .buttons,.plans section{margin:35px 0 20px}
+.company article{border-top:1px solid var(--line);padding-top:18px}
+.plans{--paper:#f4f6fc;--accent:#3c43de;--on:white}
+.plans label{width:min(290px,100%)}input[type=range]{accent-color:var(--accent);padding:0}
+.plans article{background:white}.plans article:nth-child(2){background:#3937bf;color:white;transform:translateY(-10px)}
+.plans h2{margin-top:38px;font:600 3.3vw Space,sans-serif;letter-spacing:-.07em}
+.booking{background:linear-gradient(90deg,#122419de,#1120147a),center/cover url(../assets/desk.webp);--ink:white;--accent:#284b33;--on:#fff}
+.booking main,.quote main{display:grid;align-items:center}
+.booking .panel{background:#f5f5ec;color:#1a3021}.booking .buttons,.booking label,.booking .primary{margin-top:20px}
+.booking button{border-color:#2649314d}.booking #days button{flex:1;padding-inline:8px}
+.quote{--paper:#ffc8ab;--ink:#241f1c;--on:white}
+.quote .panel{background:#fffaf3}
+.quote h2{margin:20px 0}#options{display:grid;gap:10px;margin:30px 0}
+@media(max-width:760px){.agency figure{height:25vh}.agency h1{font-size:13vw}.plans h2{font-size:40px}.plans article:nth-child(2){transform:none}.company figure{height:22vh}}
+/* Editorial adjustments */
+.agency h1{font-size:clamp(40px,9vw,144px);letter-spacing:-.017em;text-transform:uppercase}
+.agency h2{font:500 26px Public,sans-serif}
+.company h1{font-size:clamp(50px,6.7vw,108px)}
+.company .split{grid-template-columns:45% 50%}.company figure{height:48svh}
+.plans h1,.docs h1{font-size:clamp(36px,4.8vw,68px)}
+.plans .three{gap:0}.plans article:nth-child(2){transform:none;background:#e5e9ff;color:#182974}
+.plans .panel{border-radius:0;border:0;border-top:3px solid}
+.plans h2{font-family:Manrope,sans-serif}
+.booking .panel{border-radius:5px}.booking h1{font-size:clamp(42px,6vw,88px)}
+.quote{--paper:#f2ebdf;--ink:#172c53;--accent:#102e6a}
+.quote .panel{background:none;border:none;padding:0}.quote #options button{justify-content:start;border-radius:0}
+@media(max-width:760px){.company .split{grid-template-columns:1fr}.company figure{height:26vh}}

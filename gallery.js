@@ -1,4 +1,23 @@
 const projects = [...document.querySelectorAll('.project')];
+const types = projects.filter(a=>a.dataset.group);
+const featured = types.filter(a=>!a.hidden);
+const filters = [...document.querySelectorAll('.filters button')];
+const more = document.querySelector('#more');
+function filter(button) {
+  filters.forEach(b=>b.setAttribute('aria-pressed', String(button===b)));
+  const selection = button===filters[0] ? featured : button===filters.at(-1) ? types :
+    types.filter(a=>a.dataset.group===button.textContent);
+  types.forEach(a=>a.hidden=!selection.includes(a));
+  more.hidden=selection===types;
+  document.querySelector('#count').textContent=selection.length+' of '+types.length+' demos';
+}
+filters.forEach(b=>b.onclick=()=>filter(b));
+filter(filters[0]);
+more.onclick=()=>{
+  filter(filters.at(-1));
+  filters.at(-1).focus({preventScroll:true});
+  document.querySelector('#types').scrollIntoView();
+};
 const dialog = document.querySelector('dialog');
 let frame = dialog.querySelector('iframe');
 const closeBtn = document.querySelector('#close');
@@ -21,6 +40,7 @@ function syncDialog() {
     return;
   }
   current = project;
+  if (project.hidden) filter(filters.at(-1));
   const title = project.querySelector('h3').textContent;
   const url = 'demos/' + project.dataset.id + '.html';
   document.querySelector('#demo-title').textContent = title;
@@ -58,7 +78,8 @@ dialog.addEventListener('cancel', e => {e.preventDefault(); closeDemo()});
 dialog.addEventListener('click', e => {if(e.target === dialog) closeDemo()});
 details.onclick = () => showDetails(about.hidden);
 document.querySelector('#next').onclick = () => {
-  const next = projects[(projects.indexOf(current) + 1) % projects.length];
+  const pool = current.dataset.group ? types.filter(a=>!a.hidden) : projects.filter(a=>!a.dataset.group);
+  const next = pool[(pool.indexOf(current) + 1) % pool.length];
   history.replaceState(null, '', next.hash);
   syncDialog();
 };

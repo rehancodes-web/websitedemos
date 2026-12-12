@@ -1,0 +1,36 @@
+.shop{--paper:#eeeee9;--ink:#152648}
+.shop .three{margin-top:3vw;gap:4vw}
+.shop article{padding:2vw 0 0}
+.book{background:linear-gradient(90deg,#0002,transparent 3%,#0002 4%,transparent 5%),#c3da78;margin:0 auto 28px;width:78%;aspect-ratio:.76;display:flex;flex-direction:column;justify-content:space-between;padding:9% 7% 7% 10%;transform:rotate(-6deg);box-shadow:inset -2px -6px #17171726,4px 5px #faf7eb,9px 16px 20px #0002;transition:transform .45s var(--ease)}
+article:nth-child(2) .book{transform:rotate(4deg);background-color:#203955;color:white}
+article:last-child .book{transform:rotate(-2deg);background-color:#fd986d}
+.shop article:hover .book{transform:rotate(0) translateY(-10px)}
+.book b{font-size:32px}.book h2{font-size:2.9vw}
+dialog{border:none;padding:4vw;width:min(95%,450px);height:100dvh;max-height:100%;margin:0 0 0 auto;color:inherit}
+dialog[open]{animation:drawer .34s var(--ease)}dialog::backdrop{background:#0f142b77}
+@keyframes drawer{from{transform:translateX(100%)}}
+.market{--paper:#f3f7f8;--accent:#075663}
+.market section{margin-top:34px}
+.market article{border-top:4px solid #008576;padding:18px 0}
+.market article:nth-child(3n+2){border-color:#fda428}.market article:nth-child(3n){border-color:#3844bd}
+.market article button{margin-top:10px}.market strong{font-size:24px}
+.bundle{--paper:#101c35;--ink:#f8f9fc;--accent:#b9d5ff}
+.bundle main{padding-top:9vw}
+.bundle .panel{background:#38507e;transform:perspective(1100px) rotateY(-15deg) rotateX(8deg);box-shadow:10px 10px #273f69,20px 20px #1a2b50}
+.base,#modules div{padding:24px;background:#e3edff;color:#122545;border-radius:8px}
+.base{margin-top:20px;background:repeating-linear-gradient(110deg,#d3e0ff 0 1px,transparent 1px 12px) right/40% 100% no-repeat,#fff}
+#modules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.member{--paper:#ece8df;--ink:#402e23}.member figure{height:46vh;clip-path:ellipse(50% 50%)}
+.member section{margin-top:48px}.member summary{font-size:clamp(21px,2vw,33px)}
+.fund{--paper:#fff;--accent:#7444b3;--on:white}
+.fund figure{height:72svh}.track{height:15px;background:#ddd;overflow:hidden;margin-top:16px}
+.track div{background:var(--accent);width:0%;height:100%;transition:width .6s var(--ease)}
+.fund .buttons{margin-bottom:18px}
+@media(max-width:760px){.book h2{font-size:9vw}.book{width:65%}.shop article{padding:28px 5vw}.member figure,.fund figure{height:28svh}#modules div{padding:12px}}
+/* Editorial adjustments */
+.shop h1{font-size:clamp(52px,7vw,110px);text-transform:uppercase;letter-spacing:-.012em}
+.shop h2{font-family:Archivo,sans-serif;letter-spacing:-.045em}
+.member figure{clip-path:none;border-radius:90% 0 0 0}
+.market h1{font-size:clamp(34px,4.4vw,72px)}.market article{border-width:2px}
+.bundle h1{font-size:clamp(42px,5.2vw,87px)}
+.fund h1{font-size:clamp(36px,4.4vw,72px)}
