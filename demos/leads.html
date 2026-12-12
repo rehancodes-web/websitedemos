@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WhatsApp Lead Follow-up | Executive Board</title>
+<meta name="description" content="Run a sample EB sales workflow from first enquiry to demo booking.">
+<link rel="icon" href="../assets/eb.svg"><link rel="stylesheet" href="exhibit.css"><link rel="stylesheet" href="leads.css">
+<script defer src="exhibit.js"></script><script defer src="leads.js"></script>
+</head><body>
+<header><a href="../#automations" target="_top">EB</a><b>Executive Board Sales</b><small>Simulation · No messages sent</small></header>
+<main class="split">
+<div>
+<h1>WhatsApp<br>lead follow-up</h1>
+<p>Choose an enquiry, then see how EB turns it into a booked walkthrough.</p>
+<label for="lead">Incoming lead</label>
+<select id="lead"><option>Mira Shah · Invoice management</option><option>Arun Rao · AI board</option><option>Tara Das · Team operations</option></select>
+<label class="consent"><input type="checkbox" checked> Lead agreed to WhatsApp follow-ups</label>
+<div class="buttons" id="actions">
+<button class="primary" id="run">Run automation</button>
+<button id="wait" hidden>Advance 24 hours</button>
+<button id="book" hidden>Lead books a demo</button>
+<button id="stop" hidden>Lead opts out</button>
+<button id="reset" hidden>Reset</button>
+</div>
+</div>
+<section aria-label="Sample lead record">
+<div class="between"><h2></h2><span id="stage"></span></div>
+<div id="log" role="log" aria-label="WhatsApp preview"></div>
+<div id="record"><strong>CRM activity</strong><ol aria-live="polite"></ol></div>
+</section>
+</main>
+<footer><a href="../#automations" target="_top">← Automations</a><span>Sample leads and conversations</span></footer>
+</body></html>

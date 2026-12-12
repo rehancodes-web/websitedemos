@@ -24,7 +24,7 @@ Choose a category to compare approaches. **Featured** shows a selection from acr
 | --- | --- | --- |
 | [Product tour](https://rehancodes-web.github.io/websitedemos/#demo/board) | [Invoice reminders](https://rehancodes-web.github.io/websitedemos/#demo/reminders) | [The Crown](https://rehancodes-web.github.io/websitedemos/#demo/crown) |
 | [Careers portal](https://rehancodes-web.github.io/websitedemos/#demo/careers) | [Expense routing](https://rehancodes-web.github.io/websitedemos/#demo/expenses) | [Cash runway](https://rehancodes-web.github.io/websitedemos/#demo/cfo) |
-| [Finance dashboard](https://rehancodes-web.github.io/websitedemos/#demo/ledger) | [rwrapper skill routing](https://rehancodes-web.github.io/websitedemos/#demo/router) | [Campaign studio](https://rehancodes-web.github.io/websitedemos/#demo/cmo) |
+| [Finance dashboard](https://rehancodes-web.github.io/websitedemos/#demo/ledger) | [WhatsApp lead follow-up](https://rehancodes-web.github.io/websitedemos/#demo/leads) | [Campaign studio](https://rehancodes-web.github.io/websitedemos/#demo/cmo) |
 
 ### Customer service
 
@@ -32,7 +32,7 @@ Use EB-1042, EB-1138 or EB-1260 in the [package tracker](https://rehancodes-web.
 
 ## Demo scope
 
-These are interactive concepts based on [Executive Board](https://executiveboard.in), [HigherUp.AI](https://rehancodes-web.github.io/HigherUp.AI/) and [rwrapper](https://github.com/rehancodes-web/rwrapper). Roles, amounts, policies and scenarios are illustrative. Agent examples use local calculations, sample text and rules. They make no model calls. No message is sent and no accounting entry is posted. Project enquiries open your email app.
+These are interactive concepts based on [Executive Board](https://executiveboard.in) and [HigherUp.AI](https://rehancodes-web.github.io/HigherUp.AI/). Roles, amounts, policies and scenarios are illustrative. Agent examples use local calculations, sample text and rules. They make no model calls. WhatsApp messages, lead assignments and bookings are simulated. No message is sent and no accounting entry is posted. Project enquiries open your email app.
 
 The team page uses EB’s public leadership information. Prices, partner listings, calendar availability, jobs and transactions are examples. Bookings, checkout and pledges are simulations. Replies, votes and lists last only for the current demo session. Downloads are generated in the browser.
 
@@ -44,7 +44,7 @@ Serve the repository root with any static server. For example, run `python -m ht
 - The boardroom source lives in `source/boardroom.js`. To rebuild it locally, install three@0.187.0 and esbuild@0.28.2 and run `npx esbuild source/boardroom.js --bundle --minify --outfile=demos/boardroom.js` from the root. The compiled script is included for Pages. Three.js is distributed under the MIT license in `assets/three-LICENSE.txt`.
 - Each demo has a separate HTML page in `demos/`. The original nine use `demos.css` and `demos.js`. The website types use `exhibit.css`, `exhibit.js` and a stylesheet and script for their category.
 - Preview images are 1200 × 800 browser captures of the demos. Replace the matching JPEG when you change a layout.
-- All pages were reviewed using rwrapper’s web playbook and Codex skill routing. Deployment requires no build step, analytics, credentials or external scripts.
+- Deployment requires no build step, analytics, credentials or external scripts.
 
 ## Assets
 

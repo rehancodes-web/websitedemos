@@ -39,6 +39,7 @@ function showDetails(open) {
   about.hidden = !open;
 }
 function syncDialog() {
+  if (location.hash === '#demo/router') history.replaceState(null, '', '#demo/leads');
   const project = projects.find(a => a.hash === location.hash);
   if (!project) {
     if (dialog.open) {

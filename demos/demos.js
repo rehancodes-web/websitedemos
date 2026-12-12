@@ -154,23 +154,6 @@ if (mode === 'expenses') {
     $('.receipt').scrollIntoView({block:'nearest'});
   };
 }
-if (mode === 'router') {
-  const samples=['Build an EB landing page','Test the EB dashboard on mobile','Review EB keyboard accessibility'];
-  function route(){
-    const value=$('#task').value.trim();
-    const skills=/accessib|keyboard|contrast|aria/i.test(value)?['raccessibility','rwebqa','rcodereview']:
-      /test|mobile|quality|qa\b/i.test(value)?['rwebqa','rperformance','raccessibility']:
-      /page|site|landing|design|frontend/i.test(value)?['rdesignsystem','rfrontend','rwebqa']:[];
-    $('#output').replaceChildren();
-    if(!skills.length)write('#output','Try a site design, mobile test or accessibility request.');
-    skills.forEach((s,i)=>add($('#output'),'p','0'+(i+1)+'  →  '+s));
-  }
-  group('[data-task]',b=>{$('#task').value=samples[b.dataset.task];route()});
-  $('#match').onclick=route;
-  $('#task').onkeydown=e=>{if(e.key==='Enter')route()};
-  $('#task').oninput=()=>write('#output','Press Route to see suggested skills.');
-  route();
-}
 if (mode === 'crown') {
   const answers=[
     ['At ₹60,000 extra per month, runway falls from 15 months to 10.','Two customer onboarding calls are slipping each week.','Support needs help during the Monday peak.','A permanent role could limit hiring flexibility later.','Test part-time support for four weeks. Review response time and cash burn before opening a full-time role.'],
