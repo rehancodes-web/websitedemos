@@ -3,16 +3,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>EB for Development | Executive Board</title>
+<meta name="theme-color" content="#fafaf8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:site_name" content="Executive Board">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EB for Development and a diagram of a web app’s frontend, API and database">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Try 47 Executive Board demos. Explore 36 website formats, from scroll stories to web apps, plus EB projects, business automations and AI agents.">
 <link rel="canonical" href="https://rehancodes-web.github.io/websitedemos/"><meta property="og:title" content="EB for Development"><meta property="og:type" content="website"><meta property="og:url" content="https://rehancodes-web.github.io/websitedemos/"><meta property="og:image" content="https://rehancodes-web.github.io/websitedemos/previews/share.jpg"><meta property="og:description" content="Explore interactive websites, automations and AI agents built around Executive Board.">
 <link rel="icon" href="assets/eb.svg"><link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="gallery.css">
-<script defer src="gallery.js"></script><script defer src="sculpture.js"></script><script defer src="glass.js"></script></head>
+<script defer src="gallery.js"></script><script defer src="stack.js"></script><script defer src="dust-title.js"></script></head>
 <body id="top"><a href="#websites" class="skip">Skip to demos</a>
 <header class="wrap"><a class="identity" href="#top" aria-label="Executive Board home"><img width="65" height="49" src="assets/eb.svg" alt="">Executive Board</a><nav aria-label="Projects"><a href="#websites">Websites</a><a href="#types">Types of websites</a><a href="#automations">Automations</a><a href="#agents">AI agents</a></nav><a class="contact" href="mailto:rehannadaf@executiveboard.in?subject=Project%20enquiry">Start a project <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></header>
 <main class="wrap"><div class="intro">
-<div><h1><span>EB for <em>Development</em></span><canvas width="2048" height="763" aria-hidden="true"></canvas></h1>
+<div><h1><span>EB for <em>Development</em></span><canvas width="2248" height="1019" aria-hidden="true"></canvas></h1>
 <p>Try 47 working demos, from scroll-driven websites to invoice reminders and AI board reviews.</p></div>
-<div class="art" aria-hidden="true"><canvas width="1000" height="660"></canvas></div>
+<button class="art" type="button" aria-pressed="false" aria-label="Spread apart the frontend, backend API and database layers"></button>
 </div>
 <section id="websites" aria-labelledby="websites-title">
 <div class="heading"><h2 id="websites-title">Websites</h2><span>Open any preview to explore <span aria-hidden="true">↘</span></span></div>
@@ -156,6 +163,12 @@
 <section id="agents" aria-labelledby="agents-title">
 <div class="heading"><h2 id="agents-title">AI Agent Development</h2><span>Try a simulated conversation <span aria-hidden="true">↘</span></span></div>
 <div class="grid">
+<a class="project" href="#demo/tracking" data-id="tracking" data-note="Track a sample shipment, check what caused a delay and draft a customer update." data-features="Shipment status · Delay explanations · Customer updates" aria-haspopup="dialog">
+<div class="cover"><img src="previews/tracking.jpg" loading="lazy" width="1200" height="800" alt=""><span>Open demo <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+<div class="caption"><div><h3>EB Package Tracker</h3><p>Shipment tracking agent</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a>
+<a class="project" href="#demo/care" data-id="care" data-note="Ask about EB invoices, onboarding or a sample delivery. Prepare a handoff with the conversation attached." data-features="Contextual replies · Order lookup · Support handoff" aria-haspopup="dialog">
+<div class="cover"><img src="previews/care.jpg" loading="lazy" width="1200" height="800" alt=""><span>Open demo <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
+<div class="caption"><div><h3>EB Customer Care</h3><p>AI customer care</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a>
 <a class="project" href="#demo/crown" data-id="crown" data-note="Ask a sample business question. Read the perspectives of EB’s four executive agents and compare them with the combined recommendation." data-features="Specialist agents · Decision summaries · Human review" aria-haspopup="dialog">
 <div class="cover"><img src="previews/crown.jpg" loading="lazy" width="1200" height="800" alt=""><span>Open demo <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
 <div class="caption"><div><h3>The Crown</h3><p>Multi-agent board</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a>
@@ -164,16 +177,58 @@
 <div class="caption"><div><h3>EB Finance Agent</h3><p>Cash planning</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a>
 <a class="project" href="#demo/cmo" data-id="cmo" data-note="Choose an audience and a channel to draft a launch campaign for Executive Board. Revise it and copy the text when it’s ready." data-features="Audience targeting · Campaign drafts · Content review" aria-haspopup="dialog">
 <div class="cover"><img src="previews/cmo.jpg" loading="lazy" width="1200" height="800" alt=""><span>Open demo <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
-<div class="caption"><div><h3>EB Marketing Agent</h3><p>Campaign planner</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a>
-<a class="project" href="#demo/tracking" data-id="tracking" data-note="Track a sample shipment, check what caused a delay and draft a customer update." data-features="Shipment status · Delay explanations · Customer updates" aria-haspopup="dialog">
-<div class="cover"><img src="previews/tracking.jpg" loading="lazy" width="1200" height="800" alt=""><span>Open demo <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
-<div class="caption"><div><h3>EB Package Tracker</h3><p>Shipment tracking agent</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a>
-<a class="project" href="#demo/care" data-id="care" data-note="Ask about EB invoices, onboarding or a sample delivery. Prepare a handoff with the conversation attached." data-features="Contextual replies · Order lookup · Support handoff" aria-haspopup="dialog">
-<div class="cover"><img src="previews/care.jpg" loading="lazy" width="1200" height="800" alt=""><span>Open demo <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div>
-<div class="caption"><div><h3>EB Customer Care</h3><p>AI customer care</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a></div></section>
+<div class="caption"><div><h3>EB Marketing Agent</h3><p>Campaign planner</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a></div></section>
 <aside id="contact"><h2>What would you <em>build?</em></h2><a href="mailto:rehannadaf@executiveboard.in?subject=EB%20development%20enquiry">rehannadaf@executiveboard.in <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a></aside>
 </main>
-<footer class="wrap"><a class="identity" href="#top" aria-label="Executive Board home"><img width="65" height="49" src="assets/eb.svg" alt="">Executive Board</a><span>Interactive demos use sample data.</span><a href="#top">Back to top ↑</a></footer>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="https://www.executiveboard.in/" class="identity"><img width="68" height="50" loading="lazy" src="assets/eb-dark.png" alt="">Executive Board</a>
+<p>Business software for founder-led companies. Explore how EB connects financial records, team tasks and decisions.</p>
+<a class="back-top" href="#top">Back to top ↑</a>
+</div>
+<div><h2>Demos</h2><ul>
+<li><a href="#websites">Websites</a></li>
+<li><a href="#types">Website types</a></li>
+<li><a href="#effects">Effects</a></li>
+<li><a href="#automations">Automations</a></li>
+<li><a href="#agents">AI agents</a></li>
+</ul></div>
+<div><h2>Product</h2><ul>
+<li><a href="https://www.executiveboard.in/#board">The board</a></li>
+<li><a href="https://www.executiveboard.in/#how">How it works</a></li>
+<li><a href="https://www.executiveboard.in/#platform">Platform</a></li>
+<li><a href="https://www.executiveboard.in/#faq">FAQ</a></li>
+<li><a href="https://www.executiveboard.in/contact">Contact us</a></li>
+</ul></div>
+<div><h2>Account</h2><ul>
+<li><a href="https://www.executiveboard.in/login">Sign in</a></li>
+<li><a href="https://www.executiveboard.in/request-access">Request access</a></li>
+<li><a href="https://www.executiveboard.in/register">Register company</a></li>
+<li><a href="https://www.executiveboard.in/trial">Request free trial</a></li>
+</ul></div>
+<div><h2>Legal</h2><ul>
+<li><a href="https://www.executiveboard.in/terms">Terms of use</a></li>
+<li><a href="https://www.executiveboard.in/privacy">Privacy policy</a></li>
+<li><a href="https://www.executiveboard.in/refund">Cancellation &amp; refunds</a></li>
+<li><a href="https://www.executiveboard.in/delivery">Service delivery</a></li>
+<li><a href="https://www.executiveboard.in/dpa">Data processing terms</a></li>
+<li><a href="https://www.executiveboard.in/grievance">Grievance redressal</a></li>
+<li><a href="https://www.executiveboard.in/security">Security</a></li>
+</ul></div>
+</div>
+<div class="footer-notes">
+<p>These interactive demos use sample data. Bookings, payments, shipment updates and AI replies are simulated. Use sample information when trying them.</p>
+<p>EB offers decision support. Verify AI-generated figures before acting and consult a qualified professional for financial, tax or legal advice.</p>
+</div>
+<div class="footer-meta">
+<p>© 2026 EB — Executive Board. All rights reserved.</p>
+<p>Privacy grievance officer · <a href="mailto:rehannadaf@executiveboard.in">Rehan Nadaf</a></p>
+<a href="https://www.executiveboard.in/account#privacy">Privacy settings (sign-in required)</a>
+</div>
+</div>
+</footer>
 <dialog aria-labelledby="demo-title">
 <div class="shell"><div class="controls">
 <button id="close" aria-label="Close demo" autofocus>×</button>
